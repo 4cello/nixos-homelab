@@ -60,7 +60,9 @@
               }
             ];
             dynamicConfigOptions = lib.mkMerge (
-              middlewares ++ (lib.mapAttrsToList mkTraefik config.homelab.services)
+              [ { http.serversTransports.ignoreSelfsigned.insecureSkipVerify = true; } ]
+              ++ middlewares
+              ++ (lib.mapAttrsToList mkTraefik config.homelab.services)
             );
           in
           {
