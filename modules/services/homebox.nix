@@ -1,6 +1,7 @@
 { ... }:
 let
   name = "homebox";
+  version = "0.27.1";
 in
 {
   flake.modules.nixos."${name}" =
@@ -12,9 +13,10 @@ in
     {
       virtualisation.quadlet.containers.${name} = {
         containerConfig = {
-          Image = "ghcr.io/sysadminsmedia/homebox:latest";
+          Image = "ghcr.io/sysadminsmedia/homebox:${version}";
           PublishPort = [ "127.0.0.1:7745:7745" ];
           Volume = [ "${dataDir}:/data" ];
+          EnvironmentFile = config.homelab.services.${name}.envFile;
           Environment = {
             HBOX_LOG_LEVEL = "info";
             HBOX_LOG_FORMAT = "text";

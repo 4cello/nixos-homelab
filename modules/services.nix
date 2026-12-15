@@ -28,6 +28,10 @@
                   default = null;
                   type = lib.types.nullOr lib.types.str;
                 };
+                envFile = lib.mkOption {
+                  type = lib.types.path;
+                  default = null;
+                };
 
                 traefik = lib.mkOption {
                   default = { };
