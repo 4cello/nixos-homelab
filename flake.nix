@@ -12,12 +12,15 @@
       url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    quadlet-nix.url = "github:mirkolenz/quadlet-nix/v1";
   };
 
   outputs =
     inputs@{
       flake-parts,
       import-tree,
+      quadlet-nix,
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
@@ -32,5 +35,7 @@
           # ./pkgs
         ])
       ];
+
+      flake.modules.nixos.quadlet-nix = quadlet-nix.nixosModules.default;
     };
 }

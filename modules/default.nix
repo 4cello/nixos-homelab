@@ -1,3 +1,4 @@
+{ self, ... }:
 {
   flake.modules.nixos.homelab =
     { lib, config, ... }:
@@ -5,6 +6,8 @@
       cfg = config.homelab;
     in
     {
+      imports = [ self.modules.nixos.quadlet-nix ];
+
       options.homelab = {
         enable = lib.mkEnableOption "The homelab services and configuration variables";
         mounts.slow = lib.mkOption {
@@ -98,6 +101,8 @@
         };
       };
       config = lib.mkIf cfg.enable {
+        virtualisation.quadlet.enable = true;
+
         users = {
           groups.${cfg.group.name} = {
             gid = cfg.group.id;
