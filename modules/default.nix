@@ -6,7 +6,10 @@
       cfg = config.homelab;
     in
     {
-      imports = [ self.modules.nixos.quadlet-nix ];
+      imports = [
+        self.modules.nixos.quadlet-nix
+        self.modules.nixos.postgres
+      ];
 
       options.homelab = {
         enable = lib.mkEnableOption "The homelab services and configuration variables";
@@ -102,6 +105,7 @@
       };
       config = lib.mkIf cfg.enable {
         virtualisation.quadlet.enable = true;
+        systemd.sockets.podman.wantedBy = [ "sockets.target" ];
 
         users = {
           groups.${cfg.group.name} = {
