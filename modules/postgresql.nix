@@ -42,6 +42,14 @@
                   type = lib.types.listOf lib.types.str;
                   default = [ ];
                 };
+                allowedNetworks = lib.mkOption {
+                  type = lib.types.listOf lib.types.str;
+                  default = [
+                    "10.88.0.0/16"
+                    "127.0.0.1/32"
+                  ];
+                  description = "Client CIDRs allowed to connect to this database user.";
+                };
                 ensureClauses = lib.mkOption {
                   type = lib.types.attrsOf lib.types.anything;
                   default = { };
@@ -72,10 +80,10 @@
           authentication = lib.mkBefore (
             lib.concatStringsSep "\n" (
               lib.concatLists (
-                lib.mapAttrsToList (_: value: [
-                  "host ${value.database} ${value.user} 10.88.0.0/16 scram-sha-256"
-                  "host ${value.database} ${value.user} 127.0.0.1/32 scram-sha-256"
-                ]) cfg
+                lib.mapAttrsToList (
+                  _: value:
+                  map (cidr: "host ${value.database} ${value.user} ${cidr} scram-sha-256") value.allowedNetworks
+                ) cfg
               )
             )
           );
