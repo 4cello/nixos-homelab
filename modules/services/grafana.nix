@@ -8,7 +8,7 @@
     in
     {
       virtualisation.quadlet.containers.grafana.containerConfig = {
-        Image = "docker.io/grafana/grafana:latest";
+        Image = "docker.io/grafana/grafana:13.3.3";
         PublishPort = [ "127.0.0.1:3300:3000" ];
         Volume = [ "${dataDir}:/var/lib/grafana" ];
         User = "1000";
