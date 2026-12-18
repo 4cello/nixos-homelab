@@ -71,7 +71,7 @@
             ensureDBOwnership = true;
             ensureClauses = value.ensureClauses;
           }) cfg;
-          settings.listen_addresses = "*";
+          settings.listen_addresses = lib.mkForce "*";
           extensions =
             ps:
             map (extension: ps.${extension}) (
